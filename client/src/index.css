@@ -1,0 +1,258 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Prata&display=swap");
+@import "tailwindcss";
+
+/* ===============================
+   GLOBAL FONT
+================================ */
+* {
+  font-family: "Outfit", sans-serif;
+}
+
+/* ===============================
+   THEME TOKENS
+================================ */
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dull: #1f58d8;
+  --color-light: #f1f5f9;
+  --color-border: #c4c7d2;
+}
+
+/* ===============================
+   PARALLAX VARIABLES
+================================ */
+:root {
+  /* Home background */
+  --x: 0px;
+  --y: 0px;
+
+  /* Banner */
+  --bx: 0px;
+  --by: 0px;
+
+  /* Footer */
+  --fx: 0px;
+  --fy: 0px;
+}
+
+/* =====================================================
+   🌈 HOME BACKGROUND GRADIENT
+===================================================== */
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  animation: gradient 20s ease infinite;
+}
+
+/* =====================================================
+   🫧 HOME FLOATING ORBS (FIXED)
+===================================================== */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 1;
+
+  /* PARALLAX + FLOAT COMBINED */
+  animation: float-home 26s ease-in-out infinite alternate;
+}
+
+/* Individual orbs */
+.orb-light-1 {
+  width: 520px;
+  height: 520px;
+  background: rgba(96, 165, 250, 0.35);
+  top: -15%;
+  left: -10%;
+}
+
+.orb-light-2 {
+  width: 640px;
+  height: 640px;
+  background: rgba(192, 132, 252, 0.30);
+  bottom: -20%;
+  right: -15%;
+}
+
+.orb-light-3 {
+  width: 420px;
+  height: 420px;
+  background: rgba(103, 232, 249, 0.30);
+  top: 30%;
+  right: 20%;
+}
+
+/* 👑 CORRECT FLOAT (NO TRANSFORM CONFLICT) */
+@keyframes float-home {
+  from {
+    transform: translate3d(
+      calc(var(--x) - 40px),
+      calc(var(--y) - 40px),
+      0
+    );
+  }
+  to {
+    transform: translate3d(
+      calc(var(--x) + 40px),
+      calc(var(--y) + 40px),
+      0
+    );
+  }
+}
+
+/* =====================================================
+   🎯 BANNER 3D BACKGROUND
+===================================================== */
+@keyframes bannerGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-bannerGradient {
+  animation: bannerGradient 18s ease infinite;
+}
+
+.banner-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 1;
+
+  animation: float-banner 28s ease-in-out infinite alternate;
+}
+
+.orb-a {
+  width: 420px;
+  height: 420px;
+  background: rgba(147,197,253,0.35);
+  top: -20%;
+  left: -10%;
+}
+
+.orb-b {
+  width: 520px;
+  height: 520px;
+  background: rgba(216,180,254,0.30);
+  bottom: -25%;
+  right: -15%;
+}
+
+.orb-c {
+  width: 360px;
+  height: 360px;
+  background: rgba(103,232,249,0.30);
+  top: 30%;
+  right: 20%;
+}
+
+@keyframes float-banner {
+  from {
+    transform: translate3d(
+      calc(var(--bx) - 30px),
+      calc(var(--by) - 30px),
+      0
+    );
+  }
+  to {
+    transform: translate3d(
+      calc(var(--bx) + 30px),
+      calc(var(--by) + 30px),
+      0
+    );
+  }
+}
+
+/* =====================================================
+   🦶 FOOTER 3D BUBBLES
+===================================================== */
+@keyframes footerGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-footerGradient {
+  animation: footerGradient 22s ease infinite;
+}
+
+.footer-bubble {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 1;
+
+  animation: float-footer 30s ease-in-out infinite alternate;
+}
+
+.bubble-1 {
+  width: 480px;
+  height: 480px;
+  background: rgba(147,197,253,0.35);
+  top: -25%;
+  left: -15%;
+}
+
+.bubble-2 {
+  width: 620px;
+  height: 620px;
+  background: rgba(216,180,254,0.30);
+  bottom: -30%;
+  right: -20%;
+}
+
+.bubble-3 {
+  width: 380px;
+  height: 380px;
+  background: rgba(103,232,249,0.30);
+  top: 35%;
+  right: 25%;
+}
+
+@keyframes float-footer {
+  from {
+    transform: translate3d(
+      calc(var(--fx) - 35px),
+      calc(var(--fy) - 35px),
+      0
+    );
+  }
+  to {
+    transform: translate3d(
+      calc(var(--fx) + 35px),
+      calc(var(--fy) + 35px),
+      0
+    );
+  }
+}
+
+/* =====================================================
+   📱 MOBILE OPTIMIZATION
+===================================================== */
+@media (max-width: 768px) {
+  .orb,
+  .banner-orb,
+  .footer-bubble {
+    filter: blur(90px);
+    animation-duration: 45s;
+  }
+}
+* {
+  scroll-behavior: smooth;
+}
+
+button {
+  will-change: transform;
+}
+
+img {
+  user-select: none;
+}
+
